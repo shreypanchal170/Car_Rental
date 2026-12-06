@@ -53,9 +53,10 @@
 					$uname = $_POST['uname'];
 					$pass = $_POST['pass'];
 					
-					$query = "SELECT * FROM admin WHERE uname = '$uname' AND pass = '$pass'";
-					//$rs = $conn->query($query);
-					$rs=mysqli_query($conn,$query);
+					$stmt = $conn->prepare("SELECT * FROM admin WHERE uname = ? AND pass = ?");
+					$stmt->bind_param("ss", $uname, $pass);
+					$stmt->execute();
+					$rs = $stmt->get_result();
 					$num = $rs->num_rows;
 					$rows = $rs->fetch_assoc();
 					if($num > 0){
